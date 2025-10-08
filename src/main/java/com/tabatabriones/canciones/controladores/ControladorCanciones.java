@@ -16,6 +16,10 @@ import com.tabatabriones.canciones.servicios.ServicioCanciones;
 import jakarta.validation.Valid;
 
 import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
+
+
+
 
 
 
@@ -38,7 +42,7 @@ public class ControladorCanciones {
 
     @GetMapping("/canciones/detalle/{id}")
     public String detalleCancion(@PathVariable Long id, Model model) {
-    Cancion cancion = servicioCanciones.obtenerUno(id);
+    Cancion cancion = servicioCanciones.obtenerCancion(id);
     model.addAttribute("cancion", cancion);
     return "detalleCancion";
     }
@@ -56,7 +60,28 @@ public class ControladorCanciones {
         if(bindingResult.hasErrors()){
             return "agregarCancion";
         }
+        servicioCanciones.agregarCancion(cancion);
         return "redirect:/canciones";
     }
     
+    @GetMapping("/canciones/formulario/editar/{idCancion}")
+    public String formularioEditarCancion(@PathVariable Long idCancion,
+                                            Model model){
+        Cancion cancion = this.servicioCanciones.obtenerCancion(idCancion);
+        model.addAttribute("cancion", cancion);
+        return"editarCancion";
+    }
+
+    @PutMapping("/canciones/procesa/editar/{idCancion}")
+    public String actualizaCancion(@Valid @ModelAttribute("cancion") Cancion cancion,
+                                    BindingResult validaciones,
+                                    @PathVariable Long idCancion){
+        if(validaciones.hasErrors()){
+            return "editarCancion";
+        }
+
+    cancion.setId(idCancion);
+    this.servicioCanciones.actualizaCancion(cancion);
+        return "redirect:/canciones/detalle/" + idCancion;
+    }
 }

@@ -29,5 +29,8 @@
                         </button>
                     </form>
         </nav>
+        <a href="${pageContext.request.contextPath}/canciones/formulario/editar/${cancion.id}">
+            <button type="submit">Editar Canción</button>
+        </a>
     </body>
 </html>

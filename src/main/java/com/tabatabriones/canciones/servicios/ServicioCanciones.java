@@ -21,11 +21,16 @@ public class ServicioCanciones {
         return this.repositorioCanciones.findAll();
     }
 
-    public Cancion obtenerUno(Long idLibro){
-        return this.repositorioCanciones.findById(idLibro).orElse(null);
+    public Cancion obtenerCancion(Long idCancion){
+        return this.repositorioCanciones.findById(idCancion).orElse(null);
     }
 
     public Cancion agregarCancion(Cancion cancion) {
        	return this.repositorioCanciones.save(cancion);
    	}
+
+    public Cancion actualizaCancion(Cancion cancion) {
+       	return this.repositorioCanciones.save(cancion);
+    }
+
 }
